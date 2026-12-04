@@ -10,7 +10,7 @@ cross-device aggregation); `Agent.qml` is the per-record file watcher.
 ## Differences from the built-in
 
 This is Omarchy's own Agents plugin (`omarchy.agents`, from Omarchy
-4.6.0-rc2), kept verbatim except for one addition:
+4.6.0-rc3), kept verbatim except for one addition and one fix:
 
 - **Pace marker** — omacom/omarchy#13870, not merged yet. A limit meter whose
   label names its cycle carries the cycle's elapsed time as a dim band behind
@@ -21,6 +21,12 @@ This is Omarchy's own Agents plugin (`omarchy.agents`, from Omarchy
   the tooltip's words come from this plugin's own catalogs in `i18n/`, one
   per language the shell ships. The PR's Grok collector change (a rolled
   window stamping the record) lives in `/usr/bin` and isn't carried here.
+- **OpenCode sign-in** — omacom/omarchy#21588, not merged yet (issue
+  omacom/omarchy#21586). OpenCode ends a device sign-in with two newlines,
+  and Quickshell's line parser can keep the second one at the start of the
+  helper's completion marker, so the panel said "The sign-in didn't finish"
+  after the credential was saved, and a retry stored a second one. The
+  panel now allows newlines before a tagged line.
 
 ## Panel
 
