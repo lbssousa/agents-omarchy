@@ -10,8 +10,8 @@ cross-device aggregation); `Agent.qml` is the per-record file watcher.
 ## Differences from the built-in
 
 This is Omarchy's own Agents plugin (`omarchy.agents`, from Omarchy's
-`quattro` at `e5708d8b`, after 4.6.3), kept verbatim except for one addition.
-It needs an Omarchy at least that new: it launches apps through
+`quattro` at `e5708d8b`, after 4.6.3), kept verbatim except for one addition
+and one fix. It needs an Omarchy at least that new: it launches apps through
 `omarchy-launch-app` (omacom/omarchy#22226), opens desktop apps through
 `omarchy-agent-desktop` (omacom/omarchy#24694) and Make tasks through
 `omarchy-studio` (omacom/omarchy#24502), none of which 4.6.3 ships.
@@ -25,6 +25,12 @@ It needs an Omarchy at least that new: it launches apps through
   the tooltip's words come from this plugin's own catalogs in `i18n/`, one
   per language the shell ships. The PR's Grok collector change (a rolled
   window stamping the record) lives in `/usr/bin` and isn't carried here.
+- **OpenCode sign-in** — omacom/omarchy#21588, not merged yet (issue
+  omacom/omarchy#21586). OpenCode ends a device sign-in with two newlines,
+  and Quickshell's line parser can keep the second one at the start of the
+  helper's completion marker, so the panel said "The sign-in didn't finish"
+  after the credential was saved, and a retry stored a second one. The
+  panel now allows newlines before a tagged line.
 
 ## Panel
 
