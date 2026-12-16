@@ -1326,7 +1326,11 @@ Panel {
         return
       }
     }
-    Util.execArgv(["uwsm-app", "--", "gtk-launch", entry.id + ".desktop"])
+    // omarchy-launch-app took over from uwsm-app after Omarchy 4.6.1; older
+    // releases only have uwsm-app.
+    Util.execArgv(["sh", "-c",
+      'if command -v omarchy-launch-app >/dev/null 2>&1; then exec omarchy-launch-app -- "$@"; fi; exec uwsm-app -- "$@"',
+      "launch", "gtk-launch", entry.id + ".desktop"])
   }
 
   // Starts a line's agent, or has it make `kind` when one is given, first
